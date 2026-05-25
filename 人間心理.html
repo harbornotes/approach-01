@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人間心理</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --base-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-light: #5c636a;
+            --primary: #d6336c; /* 落ち着いたピンクレッド */
+            --primary-light: #fcc2d7;
+            --primary-bg: #fff0f6;
+            --secondary: #4263eb; /* 落ち着いたブルー */
+            --secondary-bg: #edf2ff;
+            --warning: #f76707;
+            --warning-bg: #fff4e6;
+            --border-color: #dee2e6;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 20px rgba(0,0,0,0.1);
+            
+            /* フォントサイズの最小値を0.95remに設定し、画面サイズで可変させる */
+            --font-sm: clamp(0.95rem, 0.9vw + 0.6rem, 1rem);
+            --font-base: clamp(1rem, 1vw + 0.6rem, 1.1rem);
+            --font-lg: clamp(1.1rem, 1.2vw + 0.7rem, 1.25rem);
+            --font-xl: clamp(1.25rem, 1.5vw + 0.8rem, 1.5rem);
+            --font-xxl: clamp(1.5rem, 2vw + 1rem, 2rem);
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2.5rem;
+            --spacing-xl: 4rem;
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--base-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: var(--font-base);
+            padding: var(--spacing-sm);
+        }
+
+        /* Wrapper */
+        .infographic-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--base-bg);
+        }
+
+        /* Common Section Styles */
+        .section-box {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-title {
+            font-size: var(--font-xl);
+            color: var(--primary);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 2px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sub-title {
+            font-size: var(--font-lg);
+            font-weight: bold;
+            margin: var(--spacing-md) 0 var(--spacing-sm);
+            color: var(--text-main);
+        }
+
+        /* Title Area (Header alternative) */
+        .main-title-area {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-sm);
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #ffffff 100%);
+            border-radius: 12px;
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .main-title-area h1 {
+            font-size: var(--font-xxl);
+            color: var(--text-main);
+            line-height: 1.4;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .main-title-area p {
+            font-size: var(--font-lg);
+            color: var(--text-light);
+        }
+
+        /* 1. 基本フロー (Vertical Timeline) */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
+            margin: var(--spacing-md) 0;
+        }
+
+        .flow-step {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-light);
+            border-radius: 8px;
+            padding: var(--spacing-sm) var(--spacing-md);
+            min-width: 280px;
+            text-align: center;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+            font-size: var(--font-lg);
+            color: var(--text-main);
+        }
+
+        .flow-step.highlight {
+            background-color: var(--primary-bg);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .flow-arrow {
+            color: var(--primary-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 30px;
+            z-index: 1;
+        }
+
+        .flow-arrow svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-light);
+        }
+
+        .key-point-box {
+            background: linear-gradient(to right, var(--primary), #e64980);
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: var(--font-lg);
+            margin-top: var(--spacing-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 2. 好きになりやすいタイミング (Grid Cards) */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .timing-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timing-card-num {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            text-align: center;
+            line-height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .timing-card h3 {
+            font-size: var(--font-lg);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+        }
+
+        .timing-desc {
+            font-size: var(--font-base);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .speech-bubble {
+            background-color: var(--primary-bg);
+            border-radius: 8px;
+            padding: var(--spacing-sm);
+            position: relative;
+            margin-bottom: var(--spacing-sm);
+            margin-left: 10px;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: -10px;
+            border-style: solid;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent var(--primary-bg) transparent transparent;
+        }
+
+        .speech-bubble ul {
+            list-style-type: none;
+        }
+        .speech-bubble li {
+            position: relative;
+            padding-left: 1.2em;
+            margin-bottom: 4px;
+        }
+        .speech-bubble li::before {
+            content: "「";
+            position: absolute;
+            left: -0.2em;
+        }
+        .speech-bubble li::after {
+            content: "」";
+        }
+
+        .highlight-text {
+            font-weight: bold;
+            color: var(--primary);
+            background: linear-gradient(transparent 70%, var(--primary-light) 70%);
+        }
+
+        /* 変化の矢印リスト */
+        .transformation-list {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background-color: var(--base-bg);
+            padding: var(--spacing-sm);
+            border-radius: 8px;
+        }
+        .transform-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .transform-item span {
+            background-color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            font-size: var(--font-sm);
+        }
+
+        .danger-list {
+            list-style-type: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .danger-list li {
+            background-color: var(--warning-bg);
+            color: #d9480f;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: var(--font-sm);
+            font-weight: bold;
+        }
+
+        /* 3. 惹かれやすい女性のタイプ */
+        .type-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .type-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: var(--spacing-sm);
+            border-left: 4px solid var(--secondary);
+            background-color: var(--secondary-bg);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .type-item-content h3 {
+            color: var(--secondary);
+            font-size: var(--font-lg);
+            margin-bottom: 4px;
+        }
+
+        .type-item-content p {
+            font-size: var(--font-base);
+        }
+
+        /* 危険な組み合わせ（数式風） */
+        .danger-combination-box {
+            background-color: var(--warning-bg);
+            border: 2px dashed var(--warning);
+            border-radius: 12px;
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .danger-combination-title {
+            color: #d9480f;
+            font-size: var(--font-lg);
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .equation-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .equation-item {
+            background-color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--warning);
+            font-size: var(--font-sm);
+            font-weight: bold;
+        }
+
+        .equation-plus {
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .equation-result {
+            background-color: var(--warning);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 8px;
+            font-size: var(--font-lg);
+            font-weight: bold;
+            display: inline-block;
+        }
+        .equation-result small {
+            display: block;
+            font-size: var(--font-sm);
+            font-weight: normal;
+            opacity: 0.9;
+        }
+
+        /* 4. 未婚 vs 既婚 比較 */
+        .comparison-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .common-logic {
+            background-color: var(--base-bg);
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .common-logic-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: var(--spacing-sm);
+            font-size: var(--font-sm);
+        }
+        .common-logic-flow span {
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .compare-columns {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+        
+        @media (min-width: 768px) {
+            .compare-columns {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .compare-col {
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            height: 100%;
+        }
+
+        .col-unmarried {
+            background-color: #f1f3f5;
+            border-top: 4px solid #868e96;
+        }
+
+        .col-married {
+            background-color: var(--primary-bg);
+            border-top: 4px solid var(--primary);
+        }
+
+        .compare-col h3 {
+            text-align: center;
+            margin-bottom: var(--spacing-sm);
+            font-size: var(--font-lg);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .brake-list {
+            list-style: none;
+            margin-bottom: var(--spacing-md);
+        }
+        .brake-list li {
+            position: relative;
+            padding-left: 1.5em;
+            margin-bottom: 4px;
+        }
+        .brake-list li::before {
+            content: "・";
+            position: absolute;
+            left: 0;
+            color: var(--text-light);
+        }
+
+        .result-box {
+            background-color: white;
+            padding: var(--spacing-sm);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* 既婚特有のフロー */
+        .married-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            margin: var(--spacing-sm) 0;
+            font-size: var(--font-sm);
+        }
+        .married-flow-item {
+            background-color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-light);
+        }
+        .married-flow-arrow {
+            color: var(--primary-light);
+            font-size: 0.8rem;
+        }
+
+        .married-timing-list {
+            background-color: white;
+            padding: var(--spacing-sm);
+            border-radius: 8px;
+            font-size: var(--font-sm);
+        }
+        .married-timing-list ul {
+            padding-left: 1.2em;
+            margin-top: 4px;
+        }
+        
+        /* 5. 一線を越える時 */
+        .cross-line-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        }
+        @media (min-width: 768px) {
+            .cross-line-wrapper {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .cross-flow {
+            background-color: var(--base-bg);
+            padding: var(--spacing-md);
+            border-radius: 8px;
+        }
+
+        .cross-factors {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        .factor-item {
+            background-color: white;
+            border-left: 4px solid var(--warning);
+            padding: var(--spacing-sm);
+            border-radius: 0 8px 8px 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .factor-item h4 {
+            color: var(--warning);
+            font-size: var(--font-base);
+            margin-bottom: 4px;
+        }
+
+        /* 6. 注意点・判断基準 */
+        .warning-message {
+            background-color: var(--text-main);
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-base);
+        }
+        .warning-message p {
+            margin-bottom: 8px;
+        }
+        .warning-message p:last-child {
+            margin-bottom: 0;
+        }
+
+        .checklist-container {
+            background-color: var(--primary-bg);
+            border: 1px solid var(--primary-light);
+            border-radius: 8px;
+            padding: var(--spacing-md);
+        }
+        .checklist-title {
+            font-size: var(--font-lg);
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: var(--spacing-sm);
+            font-weight: bold;
+        }
+        .check-list {
+            list-style: none;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .check-list li {
+            background-color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            margin-bottom: 8px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+            font-weight: bold;
+        }
+        .check-list li svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* 7. まとめ */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+        }
+        .summary-box {
+            background-color: var(--base-bg);
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            border-top: 4px solid var(--text-main);
+        }
+        .summary-box h3 {
+            font-size: var(--font-base);
+            margin-bottom: var(--spacing-sm);
+            text-align: center;
+        }
+        .summary-box ul {
+            list-style: none;
+            text-align: center;
+        }
+        .summary-box li {
+            background-color: white;
+            display: inline-block;
+            padding: 4px 10px;
+            margin: 4px;
+            border-radius: 20px;
+            font-size: var(--font-sm);
+            border: 1px solid var(--border-color);
+        }
+        .summary-footer {
+            margin-top: var(--spacing-md);
+            text-align: center;
+            background-color: var(--secondary-bg);
+            padding: var(--spacing-sm);
+            border-radius: 8px;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="infographic-container">
+
+    <!-- Title Area -->
+    <div class="main-title-area">
+        <h1><br>人間心理</h1>
+        <p>単なる「かっこいい」「優しい」だけではなく、<br>特定の要素が重なった時に気持ちが動くメカニズム</p>
+    </div>
+
+    <!-- Section 1: 基本フロー -->
+    <div class="section-box">
+        <h2 class="section-title">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+            恋愛感情を抱く基本フロー
+        </h2>
+        
+        <div class="flow-container">
+            <div class="flow-step">弱っている</div>
+            <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+            <div class="flow-step">優しくされる</div>
+            <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+            <div class="flow-step">安心する</div>
+            <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+            <div class="flow-step highlight">自分を分かってくれると感じる</div>
+            <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+            <div class="flow-step highlight">特別扱いされていると感じる</div>
+            <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+            <div class="flow-step">もっと話したくなる</div>
+            <div class="flow-arrow"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+            <div class="flow-step">既婚と分かっていても気持ちが動く</div>
+        </div>
+
+        <div class="key-point-box">
+            特に大きいのは、<br>
+            「この人は自分を理解してくれる」「自分だけ特別に扱われている」<br>
+            と感じた瞬間です。
+        </div>
+    </div>
+
+    <!-- Section 2: 好きになりやすいタイミング -->
+    <div class="section-box">
+        <h2 class="section-title">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            女性が好きになりやすい5つのタイミング
+        </h2>
+        
+        <div class="grid-cards">
+            <!-- Timing 1 -->
+            <div class="timing-card">
+                <h3><span class="timing-card-num">1</span>弱っている時に優しくされた時</h3>
+                <p class="timing-desc">仕事、転職、家庭、人間関係、孤独、不安、失恋などで心が弱っている時に、落ち着いて話を聞いてくれる男性がいると気持ちが動きやすい。</p>
+                <div class="speech-bubble">
+                    <p style="font-size:0.9em; color:var(--text-light); margin-bottom:4px;">深く刺さる言葉の例：</p>
+                    <ul>
+                        <li>大変だったね</li>
+                        <li>無理してない？</li>
+                        <li>ちゃんと頑張ってると思うよ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Timing 2 -->
+            <div class="timing-card">
+                <h3><span class="timing-card-num">2</span>自分だけ特別扱いされた時</h3>
+                <p class="timing-desc">「誰にでも優しい」ではなく、<span class="highlight-text">「自分にだけ少し違う」</span>と感じた時に恋愛感情が生まれやすい。</p>
+                <ul style="margin-left: 20px; font-size: var(--font-sm); margin-bottom: 10px;">
+                    <li>覚えていてくれた</li>
+                    <li>気にかけてくれた</li>
+                    <li>自分だけに本音を話してくれた</li>
+                    <li>他の人とは違う扱いをされた</li>
+                </ul>
+                <p class="timing-desc" style="font-weight:bold; font-size:var(--font-sm);">→ 相手を特別視しやすくなる</p>
+            </div>
+
+            <!-- Timing 3 -->
+            <div class="timing-card">
+                <h3><span class="timing-card-num">3</span>尊敬が恋愛に変わった時</h3>
+                <p class="timing-desc">既婚男性の「落ち着き、余裕、経済力、包容力、聞き上手さ」が魅力に見える。</p>
+                <div class="transformation-list">
+                    <div class="transform-item">
+                        <span>頼れる人</span>
+                        <span>尊敬できる人</span>
+                        <span>安心できる人</span>
+                    </div>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--text-light)"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    <div class="transform-item">
+                        <span style="border-color:var(--primary); color:var(--primary);">好き</span>
+                        <span style="border-color:var(--primary); color:var(--primary);">もっと一緒にいたい</span>
+                        <span style="border-color:var(--primary); color:var(--primary);">自分を見てほしい</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timing 4 -->
+            <div class="timing-card">
+                <h3><span class="timing-card-num">4</span>2人だけの時間が増えた時</h3>
+                <p class="timing-desc">最初は普通の食事や相談でも、回数が増えると親密さが強まり、恋愛感情に変わりやすい。</p>
+                <p style="font-size:0.9em; font-weight:bold; margin-bottom:4px; color:var(--warning);">特に危険な要素の重なり：</p>
+                <ul class="danger-list">
+                    <li>2人きり</li>
+                    <li>夜</li>
+                    <li>お酒</li>
+                    <li>深い相談</li>
+                    <li>帰り際の名残惜しさ</li>
+                </ul>
+            </div>
+
+            <!-- Timing 5 -->
+            <div class="timing-card" style="grid-column: 1 / -1;">
+                <h3><span class="timing-card-num">5</span>「この人だけは分かってくれる」と感じた時</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center;">
+                    <ul style="margin-left: 20px; font-size: var(--font-base); flex: 1; min-width: 250px;">
+                        <li>否定せず話を聞いてくれる。</li>
+                        <li>悩みを受け止めてくれる。</li>
+                        <li>言葉にしにくい気持ちを理解してくれる。</li>
+                    </ul>
+                    <div style="flex: 1; min-width: 250px; background-color: var(--primary-bg); padding: var(--spacing-sm); border-radius: 8px; text-align: center; border: 1px dashed var(--primary);">
+                        この時、女性はその男性を<br>
+                        <span style="font-size: var(--font-lg); font-weight: bold; color: var(--primary);">唯一の理解者</span><br>
+                        のように感じることがあります。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: 惹かれやすい女性のタイプと危険な組み合わせ -->
+    <div class="section-box">
+        <h2 class="section-title">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            既婚男性に惹かれやすい女性の7タイプ
+        </h2>
+        
+        <div class="type-list">
+            <div class="type-item">
+                <div class="type-item-content">
+                    <h3>1. 真面目で我慢しがちな女性</h3>
+                    <p>普段から弱音を吐かず頑張りすぎる。周りから「大丈夫そう」と見られやすい分、優しく受け止めてくれる男性に心を開きやすい。</p>
+                </div>
+            </div>
+            <div class="type-item">
+                <div class="type-item-content">
+                    <h3>2. おとなしくて受け身な女性</h3>
+                    <p>積極的に恋愛を進めるのが苦手。落ち着いた年上男性やリードしてくれる男性に安心しやすい。（断るのも苦手な場合があり、距離が近づきすぎると苦しくなりやすい）</p>
+                </div>
+            </div>
+            <div class="type-item">
+                <div class="type-item-content">
+                    <h3>3. 自己肯定感が下がっている女性</h3>
+                    <p>自信を失っている時、褒め言葉や優しさが深く刺さる。（例：「〇〇さんのそういうところ、素敵だと思う」「一緒にいると落ち着く」など）</p>
+                </div>
+            </div>
+            <div class="type-item">
+                <div class="type-item-content">
+                    <h3>4. 年上男性・頼れる男性に弱い女性</h3>
+                    <p>同年代の男性に幼さを感じていたり、頼れる人に惹かれやすい。既婚男性の余裕・落ち着き・包容力・経済力・聞き上手さを魅力として受け取りやすい。</p>
+                </div>
+            </div>
+            <div class="type-item">
+                <div class="type-item-content">
+                    <h3>5. 恋愛経験が少ない女性</h3>
+                    <p>強引な男性より、優しくて余裕のある男性に惹かれやすい。相手の優しさを「特別な好意」と受け取りやすい傾向がある。</p>
+                </div>
+            </div>
+            <div class="type-item">
+                <div class="type-item-content">
+                    <h3>6. 孤独な時期の女性</h3>
+                    <p>転職直後、新生活、失恋後など、心の支えを求めやすい時期。2人きりで話を聞いてくれる男性がいると感情が動きやすい。</p>
+                </div>
+            </div>
+            <div class="type-item">
+                <div class="type-item-content">
+                    <h3>7. 境界線を引くのが苦手な女性</h3>
+                    <p>「断ったら悪い」「嫌われたくない」「空気を壊したくない」と考えやすい。2人きりの食事、夜、お酒、深い相談が続くと距離が近づきすぎやすい。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="danger-combination-box">
+            <div class="danger-combination-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                特に危ない組み合わせ
+            </div>
+            <p style="font-size:var(--font-sm); margin-bottom:10px;">次の条件が重なると、女性は既婚と分かっていても気持ちが動きやすくなります。</p>
+            <div class="equation-container">
+                <div class="equation-item">おとなしい</div><div class="equation-plus">＋</div>
+                <div class="equation-item">真面目</div><div class="equation-plus">＋</div>
+                <div class="equation-item">仕事や生活で疲れている</div><div class="equation-plus">＋</div>
+                <div class="equation-item">自己肯定感が下がっている</div><div class="equation-plus">＋</div>
+                <div class="equation-item">年上男性に安心感を感じる</div><div class="equation-plus">＋</div>
+                <div class="equation-item">2人きりで会う</div><div class="equation-plus">＋</div>
+                <div class="equation-item">夜やお酒がある</div><div class="equation-plus">＋</div>
+                <div class="equation-item">相談に乗ってもらう</div><div class="equation-plus">＋</div>
+                <div class="equation-item">特別扱いされる</div>
+            </div>
+            <div class="equation-result">
+                傷つきやすいタイプ
+                <small>※「落としやすいタイプ」ではなく、傷つきやすいタイプです。</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: 未婚女性と既婚女性の違い -->
+    <div class="section-box">
+        <h2 class="section-title">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+            未婚女性と既婚女性の違い
+        </h2>
+
+        <div class="comparison-container">
+            <!-- 共通点 -->
+            <div class="common-logic">
+                <h3 style="font-size:var(--font-base); margin-bottom:8px;">基本ロジック（好きになる流れ）は同じ</h3>
+                <p style="font-size:var(--font-sm); color:var(--text-light);">違うのは、恋愛感情が生まれた後の<span style="font-weight:bold; color:var(--text-main);">ブレーキ</span>です。</p>
+                <div class="common-logic-flow">
+                    <span>優しくされる</span>➔<span>安心する</span>➔<span>自分を分かってくれる</span>➔<span>特別扱いされる</span>➔<span>もっと話したくなる</span>➔<span style="color:var(--primary); font-weight:bold; border-color:var(--primary);">恋愛感情になる</span>
+                </div>
+            </div>
+
+            <!-- 比較カラム -->
+            <div class="compare-columns">
+                <!-- 未婚女性 -->
+                <div class="compare-col col-unmarried">
+                    <h3>未婚女性の場合</h3>
+                    <p style="font-weight:bold; font-size:var(--font-sm); margin-bottom:8px;">主なブレーキ：</p>
+                    <ul class="brake-list">
+                        <li>相手は既婚者だからダメ</li>
+                        <li>将来がないかもしれない</li>
+                        <li>傷つきそう</li>
+                        <li>奥さんに悪い</li>
+                    </ul>
+                    <div class="result-box">
+                        「好きだけど、<br>相手は既婚者だから苦しい」
+                    </div>
+                    <p style="font-size:var(--font-sm); color:var(--text-light); text-align:center;">自分には家庭がない分、この形になりやすい</p>
+                </div>
+
+                <!-- 既婚女性 -->
+                <div class="compare-col col-married">
+                    <h3 style="color:var(--primary);">既婚女性の場合</h3>
+                    <p style="font-weight:bold; font-size:var(--font-sm); margin-bottom:8px;">主なブレーキ（さらに複雑）：</p>
+                    <ul class="brake-list">
+                        <li>相手も既婚者、自分も既婚者</li>
+                        <li>夫に悪い</li>
+                        <li>子どもや家庭を壊せない</li>
+                        <li>周囲に知られたら困る</li>
+                        <li>でも心の支えになっている</li>
+                    </ul>
+                    
+                    <div class="married-flow">
+                        <div class="married-flow-item">好き</div>
+                        <div class="married-flow-arrow">↓</div>
+                        <div class="married-flow-item">でも家庭がある</div>
+                        <div class="married-flow-arrow">↓</div>
+                        <div class="married-flow-item">罪悪感がある</div>
+                        <div class="married-flow-arrow">↓</div>
+                        <div class="married-flow-item">でも癒される</div>
+                        <div class="married-flow-arrow">↓</div>
+                        <div class="married-flow-item" style="background-color:var(--primary); color:white; border:none;">離れにくい</div>
+                    </div>
+
+                    <div class="result-box" style="border:1px solid var(--primary);">
+                        「相手も既婚、自分も既婚だから<br>もっと複雑で苦しい」
+                    </div>
+                    <p style="font-size:var(--font-sm); color:var(--text-light); text-align:center;">背負うものは既婚女性の方が重くなりやすい</p>
+                </div>
+            </div>
+
+            <!-- 既婚女性特有のタイミング -->
+            <div class="married-timing-list">
+                <strong style="color:var(--primary);">【補足】既婚女性が特に好きになりやすいタイミング</strong>
+                <p style="font-size:0.9em; margin-bottom:4px; color:var(--text-light);">恋愛感情というより最初は「癒される」「女性として見てもらえる」「心が戻る」という感覚から始まることがあります。</p>
+                <ul>
+                    <li>夫婦関係が冷えている</li>
+                    <li>夫から女性として扱われていない</li>
+                    <li>毎日が仕事・家事・育児だけになっている</li>
+                    <li>誰にも弱音を吐けない</li>
+                    <li>久しぶりに女性として褒められた</li>
+                    <li>自分の話を丁寧に聞いてもらえた</li>
+                    <li>心の支えになる男性が現れた</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: 一線を越えてしまいやすい時 -->
+    <div class="section-box">
+        <h2 class="section-title">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            女性が一線を越えてしまいやすい時
+        </h2>
+        <p style="margin-bottom:var(--spacing-md); font-weight:bold;">理性のブレーキより、感情のつながり・安心・特別感が強くなった時です。</p>
+
+        <div class="cross-line-wrapper">
+            <!-- フロー -->
+            <div class="cross-flow">
+                <h3 style="font-size:var(--font-base); text-align:center; margin-bottom:15px; border-bottom:1px solid #ccc; padding-bottom:5px;">一線を越える流れ</h3>
+                <div class="flow-container" style="margin:0;">
+                    <div class="flow-step" style="min-width:200px; font-size:var(--font-base); padding:8px;">最初は相談・食事だけ</div>
+                    <div class="flow-arrow" style="height:20px;"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+                    <div class="flow-step" style="min-width:200px; font-size:var(--font-base); padding:8px;">自分を分かってくれると感じる</div>
+                    <div class="flow-arrow" style="height:20px;"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+                    <div class="flow-step" style="min-width:200px; font-size:var(--font-base); padding:8px;">会うのが楽しみになる</div>
+                    <div class="flow-arrow" style="height:20px;"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+                    <div class="flow-step" style="min-width:200px; font-size:var(--font-base); padding:8px;">この人だけは特別と思う</div>
+                    <div class="flow-arrow" style="height:20px;"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+                    <div class="flow-step" style="min-width:200px; font-size:var(--font-sm); padding:8px; background-color:var(--warning-bg); border-color:var(--warning);">夜・お酒・2人きり・帰り際の寂しさが重なる</div>
+                    <div class="flow-arrow" style="height:20px;"><svg viewBox="0 0 24 24"><path d="M12 21l-9-9h6V3h6v9h6z"/></svg></div>
+                    <div class="flow-step" style="min-width:200px; font-size:var(--font-lg); padding:10px; background-color:var(--primary); color:white; border:none;">一線を越えてしまう</div>
+                </div>
+            </div>
+
+            <!-- 5つの要因 -->
+            <div class="cross-factors">
+                <h3 style="font-size:var(--font-base); margin-bottom:5px;">後押しする5つの要因</h3>
+                
+                <div class="factor-item">
+                    <h4>1. 心が弱っている時</h4>
+                    <p style="font-size:var(--font-sm);">仕事、家庭、恋愛などで疲れている時。孤独や不安が強いと「この人に甘えたい」「分かってくれる人を失いたくない」となりやすい。</p>
+                </div>
+                
+                <div class="factor-item">
+                    <h4>2. 相手が唯一の理解者に見えた時</h4>
+                    <p style="font-size:var(--font-sm);">他に相談できる人がいない場合、理性より感情が強くなり、依存度が高まりやすい。</p>
+                </div>
+
+                <div class="factor-item">
+                    <h4>3. 2人きり・夜・お酒が重なった時</h4>
+                    <p style="font-size:var(--font-sm);">判断が緩む、距離が近くなる、感情が出やすくなる、帰りづらくなる、雰囲気に流されやすくなるため非常に大きい。</p>
+                </div>
+
+                <div class="factor-item">
+                    <h4>4. 帰り際に名残惜しさが出た時</h4>
+                    <p style="font-size:var(--font-sm);">一線を越えやすいポイントは食事中より帰り際。「まだ帰りたくない」「離れるのが寂しい」という気持ちが理性を上回りやすい。</p>
+                </div>
+
+                <div class="factor-item">
+                    <h4>5. 罪悪感より恋しさが勝った時</h4>
+                    <p style="font-size:var(--font-sm);">「ダメなのは分かっている。でも好き、今だけでも一緒にいたい」という状態。頭で止めようとしても感情が強くなっている段階。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 6: 女性に注意点として伝えるなら -->
+    <div class="section-box">
+        <h2 class="section-title">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            女性への注意点と立ち止まるための判断基準
+        </h2>
+
+        <div class="warning-message">
+            <p>既婚男性に惹かれること自体はあり得る。</p>
+            <p>でも、<span style="color:var(--primary-light); font-weight:bold;">2人きり・夜・お酒・相談・特別扱い</span>が重なると、気持ちはかなり動きやすくなる。</p>
+            <p>特に、弱っている時に落ち着いた男性から優しくされると、「この人だけは分かってくれる」と感じやすい。</p>
+            <hr style="border:0; border-top:1px solid rgba(255,255,255,0.3); margin:12px 0;">
+            <p style="text-align:center; font-weight:bold;">その感情が強くなる前に、一度立ち止まった方がいい。</p>
+            <p style="text-align:center; font-size:var(--font-sm);">これは本当に恋愛なのか？ 弱っている時の依存なのか？ 公にできる関係なのか？</p>
+        </div>
+
+        <div class="checklist-container">
+            <div class="checklist-title">5つの判断基準</div>
+            <ul class="check-list">
+                <li>
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    その関係を人に言えるか
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    昼間でも同じ気持ちか
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    お酒がなくても会いたいか
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    相手が既婚でも苦しくならないか
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    自分だけが傷つく関係になっていないか
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 7: まとめ -->
+    <div class="section-box" style="background-color: var(--primary-bg); border: 2px solid var(--primary-light);">
+        <h2 class="section-title" style="border-bottom-color: var(--primary); justify-content:center;">
+            まとめ
+        </h2>
+        
+        <div class="summary-grid">
+            <div class="summary-box">
+                <h3>女性が既婚男性に<br>恋愛感情を抱く入口</h3>
+                <ul>
+                    <li>安心</li>
+                    <li>理解</li>
+                    <li>尊敬</li>
+                    <li>特別扱い</li>
+                    <li>弱っている時の支え</li>
+                </ul>
+            </div>
+            
+            <div class="summary-box">
+                <h3>一線を越えやすい条件</h3>
+                <ul>
+                    <li>2人きり</li>
+                    <li>夜</li>
+                    <li>お酒</li>
+                    <li>深い相談</li>
+                    <li>帰り際の名残惜しさ</li>
+                    <li>罪悪感より恋しさが勝つ状態</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="summary-footer">
+            未婚女性も既婚女性も、好きになる基本ロジックは同じです。<br>
+            ただし、既婚女性の方が家庭・罪悪感・生活基盤が絡むため、感情が動いた後の苦しさはより複雑になりやすいです。
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
